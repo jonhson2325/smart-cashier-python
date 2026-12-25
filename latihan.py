@@ -1,6 +1,6 @@
 # Dua minuman, harga dalam rupiah. Gunakan angka fiktif saja.
 harga = 15000
-jumlah = 2
+jumlah = 5
 
 # TODO 1: Ganti None dengan ekspresi yang menghitung seluruh biaya.
 total = harga * jumlah
