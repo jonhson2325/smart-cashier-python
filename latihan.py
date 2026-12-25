@@ -9,5 +9,5 @@ total = harga_setelah_diskon * jumlah
 uang_kembali = uang_bayar - total
 
 # TODO 2: Tampilkan hanya angka total di terminal.
-print(total)
-print(uang_kembali)
+print(int(total))
+print(int(uang_kembali))
