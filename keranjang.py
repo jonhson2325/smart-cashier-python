@@ -85,7 +85,7 @@ if not keranjang:
     print("Keranjang belanja kosong.")
 else:
     diskon = input_angka("Masukkan diskon (dalam persen): ", minimum=0, maksimum=100)
-    
+
     for nomor, item in enumerate(keranjang, start=1):
             nama_barang = item["nama"]
             harga_barang = item["harga"]

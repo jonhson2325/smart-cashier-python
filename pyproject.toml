@@ -1,0 +1,4 @@
+[tool.ruff]
+# Preserve earlier exercises and their local checker as learning snapshots.
+# Smart Cashier V4, its shared utilities and tests remain in scope.
+extend-exclude = ["cek.py", "keranjang.py", "looping.py"]
