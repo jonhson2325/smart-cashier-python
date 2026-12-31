@@ -72,21 +72,32 @@ cd smart-cashier-python
 
 ### Create and activate a virtual environment
 
-```bash
-python -m venv .venv
+From the project directory, choose the commands for your terminal. Create `.venv` once, then run only the activation command each time you open a new terminal.
+
+#### Windows (Command Prompt)
+
+```bat
+py -3 -m venv .venv
+.venv\Scripts\activate.bat
 ```
 
-#### Windows PowerShell
+#### Windows (PowerShell)
 
 ```powershell
+py -3 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-#### Linux/macOS
+If PowerShell blocks `Activate.ps1`, open Command Prompt in the project directory and run `.venv\Scripts\activate.bat` there. Alternatively, stay in PowerShell and replace `python` in the commands below with `.\.venv\Scripts\python.exe`. No execution policy change is needed.
+
+#### Linux/macOS (Bash or Zsh)
 
 ```bash
+python3 -m venv .venv
 source .venv/bin/activate
 ```
+
+To verify activation, run `python -c "import sys; print(sys.executable)"`. The path should point inside the project's `.venv` directory.
 
 ### Install development dependencies
 
