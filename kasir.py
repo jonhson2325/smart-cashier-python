@@ -21,7 +21,7 @@ def input_nama(pesan):
             continue
         return nama
 
-    
+
 def hitung_transaksi(harga, jumlah, diskon):
     subtotal = harga * jumlah
     nominal_diskon = subtotal * diskon / 100
@@ -33,7 +33,17 @@ def hitung_kembalian(uang_bayar, total):
     return uang_bayar - total
 
 
-def cetak_struk(nama_barang, harga_barang, jumlah_barang, diskon, uang_bayar, subtotal, nominal_diskon, total, kembalian):
+def cetak_struk(
+    nama_barang,
+    harga_barang,
+    jumlah_barang,
+    diskon,
+    uang_bayar,
+    subtotal,
+    nominal_diskon,
+    total,
+    kembalian,
+):
     print("===============================")
     print(f"Nama barang: {nama_barang}")
     print(f"Harga barang: Rp{harga_barang:.2f}")
@@ -66,8 +76,22 @@ def main():
     if diskon != 100:
         uang_bayar = input_angka("Masukkan jumlah uang yang dibayarkan: ")
 
-    subtotal, nominal_diskon, total = hitung_transaksi(harga_barang, jumlah_barang, diskon)
+    subtotal, nominal_diskon, total = hitung_transaksi(
+        harga_barang, jumlah_barang, diskon
+    )
     kembalian = hitung_kembalian(uang_bayar, total)
-    cetak_struk(nama_barang, harga_barang, jumlah_barang, diskon, uang_bayar, subtotal, nominal_diskon, total, kembalian)
+    cetak_struk(
+        nama_barang,
+        harga_barang,
+        jumlah_barang,
+        diskon,
+        uang_bayar,
+        subtotal,
+        nominal_diskon,
+        total,
+        kembalian,
+    )
+
+
 if __name__ == "__main__":
     main()
