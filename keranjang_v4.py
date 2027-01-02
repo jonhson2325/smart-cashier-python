@@ -3,7 +3,7 @@
 from datetime import datetime
 
 from kasir import hitung_kembalian, input_angka, input_nama
-
+from penyimpanan import ekspor_csv, simpan_transaksi
 
 def hitung_diskon(total_belanja: int, diskon: int) -> tuple[int, int]:
     """Hitung nominal diskon dan total belanja setelah diskon."""
@@ -201,6 +201,8 @@ def main() -> None:
     }
 
     cetak_struk(transaksi)
+    simpan_transaksi(transaksi)
+    ekspor_csv()
     print("=" * 60)
 
 

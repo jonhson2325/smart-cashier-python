@@ -1,0 +1,38 @@
+[
+  {
+    "keranjang": [
+      {
+        "nama": "Kopi",
+        "harga": 15000,
+        "jumlah": 2,
+        "subtotal": 30000
+      }
+    ],
+    "total_produk": 1,
+    "total_unit": 2,
+    "total_belanja": 30000,
+    "diskon": 10,
+    "nominal_diskon": 3000,
+    "total_setelah_diskon": 27000,
+    "nominal_bayar": 30000,
+    "kembalian": 3000
+  },
+  {
+    "keranjang": [
+      {
+        "nama": "teh",
+        "harga": 8000,
+        "jumlah": 3,
+        "subtotal": 24000
+      }
+    ],
+    "total_produk": 1,
+    "total_unit": 3,
+    "total_belanja": 24000,
+    "diskon": 0,
+    "nominal_diskon": 0,
+    "total_setelah_diskon": 24000,
+    "nominal_bayar": 25000,
+    "kembalian": 1000
+  }
+]
