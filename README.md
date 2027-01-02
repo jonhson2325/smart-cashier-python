@@ -32,6 +32,8 @@ a practical retail transaction workflow.
 - **Transaction cancellation:** Cancel an ongoing transaction and reset the current purchase state.
 - **Free transactions:** Allow eligible transactions to proceed without payment when no amount is due.
 - **Receipt generation:** Generate a transaction receipt containing the purchased items and final payment details.
+- **Persistent JSON storage:** Save completed transaction records (including nested cart items) to `transaksi.json`.
+- **CSV report export:** Export flat transaction summaries to `laporan.csv` for spreadsheet and Excel reporting.
 
 ## Tech Stack
 
@@ -49,7 +51,11 @@ a practical retail transaction workflow.
 ```text
 keranjang_v4.py      # Main cashier application and transaction workflow
 kasir.py             # Shared cashier utilities
+penyimpanan.py       # JSON transaction storage and CSV export module
 test_keranjang.py    # Automated tests for the application
+transaksi.json       # Saved transaction history (JSON)
+laporan.csv          # Exported transaction summary report (CSV)
+pyproject.toml       # Project and Ruff linter/formatter configuration
 requirements-dev.txt # Development and testing dependencies
 .gitignore           # Files and directories excluded from Git
 README.md            # Project documentation and setup instructions
@@ -122,7 +128,7 @@ Follow the prompts to complete a transaction:
 3. Enter the discount percentage.
 4. Enter the payment amount, unless the transaction is free.
 5. If payment is insufficient, follow the prompts to resolve the shortfall.
-6. Once the transaction succeeds, the application displays the receipt.
+6. Once the transaction succeeds, the application displays the receipt, appends the transaction to `transaksi.json`, and updates `laporan.csv`.
 
 ## example output
 
@@ -187,7 +193,9 @@ flowchart TD
 
     CheckStatus -- Yes --> BuildTx["Build transaction dictionary"]
     BuildTx --> PrintReceipt["Print receipt<br/>cetak_struk(transaksi)"]
-    PrintReceipt --> EndNode
+    PrintReceipt --> SaveJSON["Save transaction to JSON<br/>simpan_transaksi(transaksi)"]
+    SaveJSON --> ExportCSV["Export summary to CSV<br/>ekspor_csv()"]
+    ExportCSV --> EndNode
 ```
 
 ## Automated Testing
@@ -265,13 +273,14 @@ Both the linting and formatting checks have been executed and passed without err
 | Parametrized testing | Separates test data from test logic so multiple scenarios can be verified cleanly with less duplication and easier test maintenance. |
 | Mocking user input | Replaces `builtins.input` during automated tests to simulate CLI prompts deterministically without requiring manual keyboard interaction. |
 | Main guard | Wraps `main()` inside `if __name__ == "__main__":` so importing functions from `keranjang_v4.py` (such as in `test_keranjang.py`) does not automatically launch the interactive program. |
+| Dual-format persistence | Stores full nested transactions in `transaksi.json` (preserving cart item arrays and data types) while exporting flat summary rows to `laporan.csv` for spreadsheet tools like Excel. |
 
 ## Future Improvements
 
 Planned enhancements for future versions of Smart Cashier:
 
-- [ ] JSON-based transaction storage for saving and reviewing past purchases.
-- [ ] CSV receipt export for easier reporting and spreadsheet integration.
+- [x] JSON-based transaction storage for saving and reviewing past purchases.
+- [x] CSV receipt export for easier reporting and spreadsheet integration.
 - [ ] SQLite database integration to support persistent and queryable transaction records.
 - [ ] Product inventory management to track stock levels automatically after each sale.
 - [ ] Continuous integration (CI) with GitHub Actions to run `pytest` and `ruff` automatically on every push and pull request.
